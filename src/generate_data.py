@@ -1,4 +1,5 @@
 """Create a synthetic customer churn dataset (no download needed)."""
+import os
 import numpy as np
 import pandas as pd
 
@@ -33,6 +34,7 @@ def make_data(n: int = 3000, seed: int = 42, drift: bool = False) -> pd.DataFram
 
 
 if __name__ == "__main__":
+    os.makedirs("data", exist_ok=True)
     make_data().to_csv("data/train.csv", index=False)
     make_data(n=1000, seed=7, drift=True).to_csv("data/new_data_drifted.csv", index=False)
     make_data(n=1000, seed=8, drift=False).to_csv("data/new_data_normal.csv", index=False)
